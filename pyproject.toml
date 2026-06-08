@@ -33,6 +33,7 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["ebrains_ingestion*"]
 
 [tool.setuptools.package-data]
 # ebrains_ingestion = ["py.typed"]
