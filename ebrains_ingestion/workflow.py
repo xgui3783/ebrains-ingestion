@@ -4,7 +4,16 @@ from .config import BASEURL
 from .const import JobStatus
 
 
-def submit(name: str, *, track_provenance: bool = False, token: str, **kwargs) -> JobStatus:
+def get_status(id: str):
+    resp = requests.get(f"{BASEURL}/workflow/{id}")
+    resp.raise_for_status()
+    json_resp = resp.json()
+    return json_resp
+
+
+def submit(
+    name: str, *, track_provenance: bool = False, token: str, **kwargs
+) -> JobStatus:
     from .workflow_template import _find
 
     wft = _find(name=name)
